@@ -311,14 +311,14 @@ const PROJECTS = [
   {
     num: "02",
     title: {
-      en: "Designing and protoyping a simple app in Figma",
-      fi: "Yksinkertaisen sovelluksen suunnittely ja prototypointi Figmassa"},
-    year: "2025",
+      en: "Redesigning and prototyping the LEGO for adults app in Figma",
+      fi: "LEGO for adults sovelluksen uudelleensuunnittelu ja prototypointi Figmassa"},
+    year: "2026",
     desc: {
-      en: "As a group of three we designed an app in Figma. In the app the user can gain points by doing real life tasks related to sustainability. The app consists of 3 pages: front, tasks and rewards. We also made a working prototype of the app in Figma. We also conducted user research to find out which features users appreciate",
-      fi: "Pienryhmässä suunniteltu ja prototypoitu sovellus Figmassa. Sovelluksessa käyttäjä pystyy keräämään pisteitä suorittamalla kestävyyteen liittyviä tehtäviä. Prototyyppi koostuu kolmesta näkymästä: etusivu, tehtävät ja palkinnot.  "},
-    tags: ["Figma", "UI/UX Design", "Prototyping", "User Research"],
-    images: ["/images/FigmaPic1.png", "/images/FigmaPic2.png", "/images/FigmaPic3.png"]
+      en: "During a school project we redesigned and prototyped the LEGO for adults webpage in Figma. Also added the Your shelf feature to keep track of the users LEGO sets.",
+      fi: "Kouluprojektin aikana uudelleensuunniteltiin ja prototypoitiin LEGO for adults sovellus Figmassa. Lisättiin myös Your shelf ominaisuus, jolla käyttäjä voi seurata omia LEGO settejään."},
+    tags: ["Figma", "UI/UX Design", "Prototyping", "Group Project"],
+    images: ["/images/LEGOLP.png", "/images/LEGOCA.png", "/images/LEGOPR.png", "/images/LEGORO.png", "/images/LEGOSH.png"]
   },
   {
     num: "03",
