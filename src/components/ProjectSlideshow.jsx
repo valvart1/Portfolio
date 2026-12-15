@@ -1,53 +1,45 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-export default function ProjectSlideshow( { images, title }) {
-    const [current, setCurrent] = useState(0);
+export default function ProjectSlideshow({ project, lang }) {
+  const { images, title, layout, num, year } = project;
+  const [current, setCurrent] = useState(0);
+  const start = useRef(null);
+  const count = images.length;
+  const previous = (current + count - 1) % count;
+  const next = (current + 1) % count;
+  const showPreviews = layout === "mobile" && count > 2;
 
-    const prev = () => setCurrent(i => (i === 0 ? images.length - 1 : i -1));
-    const next = () => setCurrent(i => (i === images.length - 1 ? 0 : i + 1));
-
-    return (
-        <div style={{ position: 'relative', width: '100%', aspectRatio: '16/7', borderRadius: '4px', overflow: 'hidden', background: 'var(--surface)' }}>
-
-            <img 
-                src={images[current]}
-                alt={`${title} screenshot ${current + 1}`}
-        style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-      />
-
-      {images.length > 1 && (
-        <>
-          {/* Prev button */}
-          <button onClick={prev} style={{
-            position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)',
-            background: 'rgba(248,246,241,0.85)', border: 'none', borderRadius: '2px',
-            width: '32px', height: '32px', cursor: 'pointer', fontSize: '16px',
-            color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center'
-          }}>←</button>
-
-          {/* Next button */}
-          <button onClick={next} style={{
-            position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)',
-            background: 'rgba(248,246,241,0.85)', border: 'none', borderRadius: '2px',
-            width: '32px', height: '32px', cursor: 'pointer', fontSize: '16px',
-            color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center'
-          }}>→</button>
-
-          {/* Dots */}
-          <div style={{
-            position: 'absolute', bottom: '12px', left: '50%', transform: 'translateX(-50%)',
-            display: 'flex', gap: '6px'
-          }}>
-            {images.map((_, i) => (
-              <button key={i} onClick={() => setCurrent(i)} style={{
-                width: '6px', height: '6px', borderRadius: '50%', border: 'none',
-                background: i === current ? 'var(--accent)' : 'var(--border)',
-                cursor: 'pointer', padding: 0
-              }} />
-            ))}
-          </div>
-        </>
-      )}
+  return (
+    <div role="group" aria-label={title[lang]}
+      onKeyDown={event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowLeft") setCurrent(previous);
+        if (event.key === "ArrowRight") setCurrent(next);
+      }}>
+      <div className={`gallery ${layout}`}
+        onPointerDown={event => {
+          if (!event.isPrimary || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          start.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerCancel={() => { start.current = null; }}
+        onPointerUp={event => {
+          if (!event.isPrimary || !start.current) return;
+          const dx = event.clientX - start.current.x;
+          const dy = event.clientY - start.current.y;
+          start.current = null;
+          if (Math.abs(dx) > Math.max(40, Math.abs(dy))) setCurrent(dx > 0 ? previous : next);
+        }}>
+        {showPreviews && <img draggable={false} className="preview" src={images[previous]} alt="" loading="lazy" />}
+        <img key={current} draggable={false} src={images[current]} alt={`${title[lang]} — ${current + 1}/${count}`} loading="lazy" />
+        {showPreviews && <img draggable={false} className="preview" src={images[next]} alt="" loading="lazy" />}
+      </div>
+      <div className="gallery-controls">
+        <span>{num} / {year}</span>
+        <button aria-label={lang === "fi" ? "Edellinen kuva" : "Previous image"} onClick={() => setCurrent(previous)}>←</button>
+        <span aria-live="polite">{current + 1} / {count}</span>
+        <button aria-label={lang === "fi" ? "Seuraava kuva" : "Next image"} onClick={() => setCurrent(next)}>→</button>
+      </div>
     </div>
   );
 }
